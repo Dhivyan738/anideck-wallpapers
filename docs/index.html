@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniDeck — Live Anime Wallpaper Studio</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --accent: #38bdf8;
+      --accent2: #a855f7;
+      --text: #f1f5ff;
+      --muted: #b8c7e8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text); background: #050811;
+    }
+    .bg {
+      position: fixed; inset: 0; z-index: 0;
+      background: url("bg-anime.webp") center / cover no-repeat;
+    }
+    .veil {
+      position: fixed; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(5,8,17,.52) 0%, rgba(5,8,17,.74) 55%, rgba(5,8,17,.92) 100%);
+    }
+    main {
+      position: relative; z-index: 2;
+      max-width: 980px; margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .hero {
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      margin-bottom: 52px;
+    }
+    .logo-wrap {
+      width: 104px; height: 104px; border-radius: 26px; padding: 2px;
+      background: linear-gradient(135deg, #38bdf8, #a855f7 60%, #f472b6);
+      box-shadow: 0 18px 46px rgba(56,189,248,.35);
+    }
+    .logo-wrap img { width: 100%; height: 100%; border-radius: 24px; display: block; }
+    .pill {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(56,189,248,.16); border: 1px solid rgba(56,189,248,.4); color: #bae6fd;
+    }
+    h1 {
+      margin: 0; font-size: clamp(38px, 6vw, 60px); font-weight: 800; letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #fff 0%, #e0f2fe 58%, #d8b4fe 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { margin: 0; max-width: 620px; font-size: 17px; line-height: 1.55; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 26px; border-radius: 13px; text-decoration: none;
+      font-weight: 700; font-size: 15px; transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #22d3ee 0%, #6366f1 52%, #a855f7 100%);
+      color: #fff; box-shadow: 0 12px 32px rgba(56,189,248,.38);
+    }
+    .btn.secondary {
+      background: rgba(15,23,42,.65); border: 1px solid rgba(255,255,255,.2);
+      color: #f1f5ff; backdrop-filter: blur(12px);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .meta { font-size: 12.5px; color: #94a3b8; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .card {
+      background: rgba(10,16,32,.66); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,.13); border-radius: 18px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .install {
+      background: rgba(10,16,32,.72); backdrop-filter: blur(18px);
+      border: 1px solid rgba(56,189,248,.28); border-radius: 18px; padding: 24px 26px;
+    }
+    .install h2 { margin: 0 0 12px; font-size: 20px; }
+    .install ol { margin: 0 0 14px; padding-left: 20px; color: #dbeafe; line-height: 1.8; }
+    .note {
+      font-size: 13px; color: #fde68a; background: rgba(251,191,36,.1);
+      border: 1px solid rgba(251,191,36,.32); border-radius: 11px; padding: 11px 14px;
+    }
+    footer { text-align: center; margin-top: 38px; font-size: 12.5px; color: #94a3b8; }
+    footer a { color: #7dd3fc; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="veil"></div>
+  <main>
+    <section class="hero">
+      <div class="logo-wrap"><img src="icon.png" alt="AniDeck" /></div>
+      <span class="pill">Windows 10 / 11 &bull; Free &bull; v1.0</span>
+      <h1>AniDeck</h1>
+      <p class="lead">A sleek standalone Windows live wallpaper studio with <strong>1,100 interactive 4K anime wallpapers</strong> — built-in desktop engine, zero extra software required.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/Dhivyan738/anideck-wallpapers/releases/download/app-v1.0/AniDeck-Windows.zip">⬇ Download for Windows (.zip)</a>
+        <a class="btn secondary" href="https://github.com/Dhivyan738/anideck-wallpapers">View on GitHub</a>
+      </div>
+      <span class="meta">Only 0.86 MB download &bull; Wallpapers download on demand &bull; No Lively Wallpaper needed</span>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>🎨 1,100 4K Live Wallpapers</h3>
+        <p>Grouped cleanly into 914 unique artworks with an FX Model Picker (3D Depth Parallax, Split Mode, Zone Shift, Katana Slash, Star Eclipse, and more).</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Built-In Desktop Engine</h3>
+        <p>Runs natively behind desktop icons on Windows 10 &amp; 11 (including 24H2/26H2+) with full click, drag, scroll-wheel, double-click, and parallax interaction.</p>
+      </div>
+      <div class="card">
+        <h3>🌙 Smart &amp; Quiet by Default</h3>
+        <p>Starts muted (50% when unmuted), pauses automatically in fullscreen games, on battery, or when locked, and includes 4 switchable glass UI themes.</p>
+      </div>
+    </section>
+
+    <section class="install">
+      <h2>How to Install</h2>
+      <ol>
+        <li>Click <strong>Download for Windows (.zip)</strong> above (<code>AniDeck-Windows.zip</code>).</li>
+        <li>Extract the entire <code>AniDeck</code> folder anywhere on your PC.</li>
+        <li>Double-click <strong>AniDeck.exe</strong>, browse <strong>Discover</strong>, and click <strong>Download → Set as Live Wallpaper</strong>.</li>
+      </ol>
+      <div class="note">
+        <strong>First launch tip:</strong> Because AniDeck is a new independent free app without a paid code-signing certificate yet, Windows SmartScreen may show <em>&ldquo;Windows protected your PC&rdquo;</em> — click <strong>More info → Run anyway</strong>.
+      </div>
+    </section>
+
+    <footer>
+      Built for anime fans &bull; <a href="https://github.com/Dhivyan738/anideck-wallpapers">GitHub Repository</a>
+    </footer>
+  </main>
+</body>
+</html>
