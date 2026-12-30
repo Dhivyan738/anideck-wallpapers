@@ -16,7 +16,7 @@
 - **Built-in Live Desktop Engine** — embeds Microsoft Edge WebView2 directly behind Windows desktop icons (Windows 10 & Windows 11, including 24H2/26H2+). **No Lively Wallpaper or extra software required!**
 - **Full Desktop Interactivity** — clicks, drags, scroll wheel, double-clicks, and hover parallax work right on your desktop at 100%–200% DPI scaling without blocking desktop icons.
 - **4 Switchable Background Themes** — *Anime Night* (torii gate & aurora), *Dynamic Sync*, *Sakura & Stars* (live canvas), and *Pure Obsidian*.
-- **Smart Power & Audio Controls** — starts **muted by default** (`50%` when unmuted), pauses automatically on fullscreen games/apps, battery power, and screen lock, and supports multi-monitor setups.
+- **Smart Power & Audio Controls** — starts **muted by default** (`50%` when unmuted), pauses & suspends automatically on fullscreen games/apps, battery power, and screen lock, unloads the gallery UI when minimized to tray for low background RAM, and supports multi-monitor setups.
 - **Tiny Download (`0.86 MB`)** — wallpapers stream and download **on demand** from the cloud catalog so the app stays featherweight.
 
 ## 🚀 Quick Install (Windows 10 / 11)
