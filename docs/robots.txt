@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhivyan738.github.io/anideck-wallpapers/sitemap.xml
