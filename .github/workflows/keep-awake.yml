@@ -1,0 +1,10 @@
+name: Keep AniDeck Cloud Awake
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsSL --max-time 60 https://anideck-8t3q.onrender.com/health
