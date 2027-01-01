@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniDeck Cloud — Admin Studio</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --glass: rgba(12, 18, 36, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #38bdf8;
+      --accent2: #a855f7;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --text: #f1f5ff;
+      --muted: #9fb2d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56,189,248,0.16), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(168,85,247,0.15), transparent 44%),
+        var(--bg);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 22px; font-weight: 800; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.4); color: #bae6fd;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; border: none; cursor: pointer;
+      padding: 9px 16px; border-radius: 11px; font-family: inherit; font-weight: 700; font-size: 13.5px;
+      color: #fff; background: linear-gradient(135deg, #22d3ee, #6366f1 55%, #a855f7);
+      text-decoration: none;
+    }
+    .btn.sec { background: rgba(255,255,255,0.08); border: 1px solid var(--border); }
+    .btn.danger { background: rgba(251,113,133,0.2); border: 1px solid rgba(251,113,133,0.5); color: #fecdd3; }
+    .btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .card {
+      background: var(--glass); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; margin-bottom: 18px;
+    }
+    .login-box { max-width: 440px; margin: 90px auto; text-align: center; }
+    input, textarea, select {
+      width: 100%; padding: 10px 13px; border-radius: 10px;
+      background: rgba(5, 9, 20, 0.85); border: 1px solid var(--border);
+      color: #fff; font-family: inherit; font-size: 14px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stat { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .stat .val { font-size: 28px; font-weight: 900; color: #fff; }
+    .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .grid2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+    @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+    h2 { margin: 0 0 14px; font-size: 17px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    th { color: var(--muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #bae6fd; }
+    .tag.hidden-tag { background: rgba(251,113,133,0.18); color: #fecdd3; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; padding: 12px 18px; border-radius: 12px;
+      background: #0f172a; border: 1px solid var(--accent); color: #fff; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55); z-index: 99;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Login View -->
+    <div id="loginView" class="card login-box">
+      <h1 style="margin:0 0 8px">AniDeck Cloud Admin</h1>
+      <p style="color:var(--muted);font-size:13.5px;margin:0 0 18px">Enter your <code>ANIDECK_ADMIN_TOKEN</code> (from Render Environment settings, or <code>anideck-local-admin</code> locally).</p>
+      <input id="tokenInput" type="password" placeholder="Admin token..." />
+      <div style="margin-top:14px">
+        <button class="btn" id="btnLogin" style="width:100%;justify-content:center">Sign In to Admin Studio</button>
+      </div>
+      <p id="loginErr" style="color:var(--danger);font-size:13px;margin:12px 0 0" hidden></p>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashView" hidden>
+      <header>
+        <div class="brand">
+          <h1>AniDeck Cloud Admin</h1>
+          <span class="pill" id="hdrVer">v1.2</span>
+        </div>
+        <div class="row-actions">
+          <a class="btn sec" href="/" target="_blank">Open Website</a>
+          <a class="btn sec" href="/docs" target="_blank">API Docs</a>
+          <button class="btn sec" id="btnRefreshCat">Sync GitHub Catalog</button>
+          <button class="btn sec" id="btnLogout">Sign Out</button>
+        </div>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><div class="val" id="sAppDl">0</div><div class="lbl">Windows App Downloads</div></div>
+        <div class="stat"><div class="val" id="sWpDl">0</div><div class="lbl">Wallpaper Downloads</div></div>
+        <div class="stat"><div class="val" id="sTotal">0</div><div class="lbl">Visible Wallpapers</div></div>
+        <div class="stat"><div class="val" id="sCustom">0</div><div class="lbl">Custom Added</div></div>
+        <div class="stat"><div class="val" id="sUptime">0m</div><div class="lbl">Server Uptime</div></div>
+      </div>
+
+      <div class="grid2">
+        <!-- Add Custom Wallpaper -->
+        <div class="card">
+          <h2>Add New Live Wallpaper</h2>
+          <form id="addForm">
+            <div class="form-grid">
+              <label>Title *<input id="fTitle" required placeholder="e.g. Solo Leveling — Sung Jinwoo" /></label>
+              <label>Anime Category *<input id="fCat" required placeholder="e.g. Solo Leveling" /></label>
+              <label>FX Model<input id="fModel" value="3D Depth Parallax" /></label>
+              <label>Resolution<input id="fRes" value="3840×2160" /></label>
+              <label>Thumbnail URL *<input id="fThumb" required placeholder="https://.../thumb.webp" /></label>
+              <label>Bundle ZIP URL *<input id="fBundle" required placeholder="https://.../bundle.zip" /></label>
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn" type="submit">Add to Live Catalog</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Release Control -->
+        <div class="card">
+          <h2>App Release &amp; Auto-Update</h2>
+          <form id="relForm">
+            <label style="margin-bottom:10px">Latest Version<input id="rVer" /></label>
+            <label style="margin-bottom:10px">Windows ZIP Download URL<input id="rUrl" /></label>
+            <label style="margin-bottom:12px">Release Notes<textarea id="rNotes" rows="3"></textarea></label>
+            <button class="btn" type="submit">Save Release Settings</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <!-- Catalog Manager -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+            <h2 style="margin:0">Manage Catalog</h2>
+            <input id="catSearch" placeholder="Search jjk, solo, berserk..." style="max-width:260px" />
+          </div>
+          <div style="overflow:auto;max-height:360px">
+            <table>
+              <thead><tr><th>Wallpaper</th><th>Category</th><th>DLs</th><th>Action</th></tr></thead>
+              <tbody id="catBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <h2>Recent Downloads</h2>
+          <div style="overflow:auto;max-height:360px">
+            <table>
+              <thead><tr><th>Type</th><th>Item</th><th>Time</th></tr></thead>
+              <tbody id="evBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script>
+    let token = sessionStorage.getItem('anideck_admin_token') || '';
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.hidden = true, 2800);
+    }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token, ...(opts.headers || {}) }
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || `HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function loadDashboard() {
+      const ov = await api('/api/admin/overview');
+      $('loginView').hidden = true;
+      $('dashView').hidden = false;
+      $('hdrVer').textContent = 'v' + ov.release.version;
+      $('sAppDl').textContent = ov.stats.appDownloads.toLocaleString();
+      $('sWpDl').textContent = ov.stats.wallpaperDownloads.toLocaleString();
+      $('sTotal').textContent = ov.stats.visibleWallpapers.toLocaleString();
+      $('sCustom').textContent = ov.stats.customWallpapers.toLocaleString();
+      $('sUptime').textContent = Math.max(1, Math.round(ov.stats.uptimeSec / 60)) + 'm';
+      $('rVer').value = ov.release.version || '';
+      $('rUrl').value = ov.release.downloadUrl || '';
+      $('rNotes').value = ov.release.releaseNotes || '';
+
+      $('evBody').innerHTML = ov.recentEvents.length
+        ? ov.recentEvents.map(e => `<tr><td><span class="tag">${e.kind}</span></td><td>${e.title}</td><td>${new Date(e.created_at * 1000).toLocaleTimeString()}</td></tr>`).join('')
+        : '<tr><td colspan="3" style="color:var(--muted)">No downloads tracked yet.</td></tr>';
+      await loadCatalogList();
+    }
+
+    async function loadCatalogList() {
+      const q = $('catSearch').value.trim();
+      const data = await api('/api/admin/catalog?limit=30&q=' + encodeURIComponent(q));
+      $('catBody').innerHTML = data.items.map(it => `
+        <tr>
+          <td><strong>${it.title}</strong>${it.isHidden ? ' <span class="tag hidden-tag">Hidden</span>' : ''}</td>
+          <td>${it.category}</td>
+          <td>${it.downloads || 0}</td>
+          <td>
+            <button class="btn sec sm" onclick="toggleHide('${it.id}', ${!it.isHidden})">${it.isHidden ? 'Show' : 'Hide'}</button>
+            ${it.isCustom ? `<button class="btn danger sm" onclick="delCustom('${it.id}')">Del</button>` : ''}
+          </td>
+        </tr>`).join('');
+    }
+
+    window.toggleHide = async (id, hidden) => {
+      await api(`/api/admin/wallpapers/${encodeURIComponent(id)}/hide`, { method: 'POST', body: JSON.stringify({ hidden }) });
+      showToast(hidden ? 'Hidden from public catalog' : 'Restored to public catalog');
+      loadDashboard();
+    };
+    window.delCustom = async (id) => {
+      await api(`/api/admin/wallpapers/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      showToast('Deleted custom wallpaper');
+      loadDashboard();
+    };
+
+    $('btnLogin').onclick = async () => {
+      token = $('tokenInput').value.trim();
+      $('loginErr').hidden = true;
+      try {
+        await loadDashboard();
+        sessionStorage.setItem('anideck_admin_token', token);
+      } catch (e) {
+        $('loginErr').textContent = e.message;
+        $('loginErr').hidden = false;
+      }
+    };
+    $('btnLogout').onclick = () => { sessionStorage.removeItem('anideck_admin_token'); location.reload(); };
+    $('btnRefreshCat').onclick = async () => {
+      const r = await api('/api/admin/refresh-catalog', { method: 'POST' });
+      showToast(`Synced ${r.loaded} wallpapers from GitHub!`);
+      loadDashboard();
+    };
+    $('catSearch').oninput = () => loadCatalogList();
+
+    $('addForm').onsubmit = async (e) => {
+      e.preventDefault();
+      await api('/api/admin/wallpapers', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: $('fTitle').value, category: $('fCat').value, model: $('fModel').value,
+          resolution: $('fRes').value, thumbnailUrl: $('fThumb').value, bundleUrl: $('fBundle').value
+        })
+      });
+      $('addForm').reset();
+      showToast('Wallpaper added to live catalog!');
+      loadDashboard();
+    };
+
+    $('relForm').onsubmit = async (e) => {
+      e.preventDefault();
+      await api('/api/admin/release', {
+        method: 'PUT',
+        body: JSON.stringify({ version: $('rVer').value, downloadUrl: $('rUrl').value, releaseNotes: $('rNotes').value })
+      });
+      showToast('Release settings updated!');
+      loadDashboard();
+    };
+
+    if (token) loadDashboard().catch(() => { sessionStorage.removeItem('anideck_admin_token'); });
+  </script>
+</body>
+</html>

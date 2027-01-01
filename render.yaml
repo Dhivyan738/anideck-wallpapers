@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: anideck
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r server/requirements.txt
+    startCommand: uvicorn server.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ANIDECK_ADMIN_TOKEN
+        generateValue: true
+      - key: ANIDECK_UPSTREAM_CATALOG
+        value: https://github.com/Dhivyan738/anideck-wallpapers/releases/download/catalog/catalog.json
