@@ -5,7 +5,7 @@
   <p>
     <a href="https://github.com/Dhivyan738/anideck-wallpapers/releases/download/app-v1.0/AniDeck-Windows.zip"><strong>⬇ Download AniDeck v1.2 for Windows (.zip · 2.35 MB)</strong></a>
     &nbsp;•&nbsp;
-    <a href="https://dhivyan738.github.io/anideck-wallpapers/"><strong>🌐 Official Download Page</strong></a>
+    <a href="https://anideck-8t3q.onrender.com/"><strong>🌐 Official Website</strong></a>
     &nbsp;•&nbsp;
     <a href="https://github.com/Dhivyan738/anideck-wallpapers/releases/tag/app-v1.0"><strong>📦 Release Notes</strong></a>
   </p>
@@ -16,10 +16,11 @@
 ## 🔗 Official Links
 | Resource | Link |
 | :--- | :--- |
+| **Official Website (Live Trailer & Catalog)** | [anideck-8t3q.onrender.com](https://anideck-8t3q.onrender.com/) |
 | **Windows App (`.zip` · `2.35 MB`)** | [AniDeck-Windows.zip](https://github.com/Dhivyan738/anideck-wallpapers/releases/download/app-v1.0/AniDeck-Windows.zip) |
-| **Official Download Website** | [dhivyan738.github.io/anideck-wallpapers](https://dhivyan738.github.io/anideck-wallpapers/) |
 | **Release Notes (`v1.2`)** | [GitHub Release `app-v1.0`](https://github.com/Dhivyan738/anideck-wallpapers/releases/tag/app-v1.0) |
-| **Live Cloud Catalog (`1,216` wallpapers)** | [catalog.json](https://github.com/Dhivyan738/anideck-wallpapers/releases/download/catalog/catalog.json) |
+| **Live Cloud API (`1,216` wallpapers)** | [anideck-8t3q.onrender.com/api/catalog](https://anideck-8t3q.onrender.com/api/catalog) |
+| **Static Catalog JSON** | [catalog.json](https://github.com/Dhivyan738/anideck-wallpapers/releases/download/catalog/catalog.json) |
 
 ---
 
