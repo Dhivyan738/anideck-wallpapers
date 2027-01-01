@@ -1,145 +1,468 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="anime-night">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AniDeck — Live Anime Wallpaper Studio</title>
+  <title>AniDeck v1.2 — Free 4K Live Anime Wallpaper Studio for Windows</title>
+  <meta name="description" content="Bring your Windows 10/11 desktop to life with 1,216 interactive 4K anime live wallpapers, 10 liquid-glass themes, built-in desktop engine (no Lively needed), and 0.1% paused CPU. Only 2.35 MB, 100% free." />
+  <meta property="og:title" content="AniDeck v1.2 — Live Anime Wallpaper Studio for Windows" />
+  <meta property="og:description" content="1,216 interactive 4K anime wallpapers · 10 liquid-glass themes · Built-in desktop engine · Only 2.35 MB · 100% Free." />
+  <meta property="og:image" content="promo-poster.webp" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="icon.png" />
-  <style>
-    :root {
-      --accent: #38bdf8;
-      --accent2: #a855f7;
-      --text: #f1f5ff;
-      --muted: #b8c7e8;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0; min-height: 100vh;
-      font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--text); background: #050811;
-    }
-    .bg {
-      position: fixed; inset: 0; z-index: 0;
-      background: url("bg-anime.webp") center / cover no-repeat;
-    }
-    .veil {
-      position: fixed; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(5,8,17,.52) 0%, rgba(5,8,17,.74) 55%, rgba(5,8,17,.92) 100%);
-    }
-    main {
-      position: relative; z-index: 2;
-      max-width: 980px; margin: 0 auto;
-      padding: 64px 24px 80px;
-    }
-    .hero {
-      text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 16px;
-      margin-bottom: 52px;
-    }
-    .logo-wrap {
-      width: 104px; height: 104px; border-radius: 26px; padding: 2px;
-      background: linear-gradient(135deg, #38bdf8, #a855f7 60%, #f472b6);
-      box-shadow: 0 18px 46px rgba(56,189,248,.35);
-    }
-    .logo-wrap img { width: 100%; height: 100%; border-radius: 24px; display: block; }
-    .pill {
-      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-      padding: 5px 13px; border-radius: 999px;
-      background: rgba(56,189,248,.16); border: 1px solid rgba(56,189,248,.4); color: #bae6fd;
-    }
-    h1 {
-      margin: 0; font-size: clamp(38px, 6vw, 60px); font-weight: 800; letter-spacing: -0.03em;
-      background: linear-gradient(90deg, #fff 0%, #e0f2fe 58%, #d8b4fe 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .lead { margin: 0; max-width: 620px; font-size: 17px; line-height: 1.55; color: var(--muted); }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 14px 26px; border-radius: 13px; text-decoration: none;
-      font-weight: 700; font-size: 15px; transition: transform .18s ease, box-shadow .18s ease;
-    }
-    .btn.primary {
-      background: linear-gradient(135deg, #22d3ee 0%, #6366f1 52%, #a855f7 100%);
-      color: #fff; box-shadow: 0 12px 32px rgba(56,189,248,.38);
-    }
-    .btn.secondary {
-      background: rgba(15,23,42,.65); border: 1px solid rgba(255,255,255,.2);
-      color: #f1f5ff; backdrop-filter: blur(12px);
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .meta { font-size: 12.5px; color: #94a3b8; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px; margin-bottom: 32px;
-    }
-    .card {
-      background: rgba(10,16,32,.66); backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,.13); border-radius: 18px;
-      padding: 20px;
-    }
-    .card h3 { margin: 0 0 8px; font-size: 16px; }
-    .card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-    .install {
-      background: rgba(10,16,32,.72); backdrop-filter: blur(18px);
-      border: 1px solid rgba(56,189,248,.28); border-radius: 18px; padding: 24px 26px;
-    }
-    .install h2 { margin: 0 0 12px; font-size: 20px; }
-    .install ol { margin: 0 0 14px; padding-left: 20px; color: #dbeafe; line-height: 1.8; }
-    .note {
-      font-size: 13px; color: #fde68a; background: rgba(251,191,36,.1);
-      border: 1px solid rgba(251,191,36,.32); border-radius: 11px; padding: 11px 14px;
-    }
-    footer { text-align: center; margin-top: 38px; font-size: 12.5px; color: #94a3b8; }
-    footer a { color: #7dd3fc; text-decoration: none; }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg"></div>
-  <div class="veil"></div>
-  <main>
+  <!-- Ambient Dynamic Backdrop & Live Particles -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-art" id="bgArt"></div>
+    <div class="bg-veil"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <canvas id="bgParticles"></canvas>
+  </div>
+
+  <!-- Sticky Liquid-Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="icon.png" alt="AniDeck Logo" class="brand-logo" />
+        <span class="brand-name">AniDeck</span>
+        <span class="ver-badge">v1.2</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#trailer">Trailer</a>
+        <a href="#tour">App Tour</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-icon" href="https://github.com/Dhivyan738/anideck-wallpapers" target="_blank" rel="noopener" aria-label="View on GitHub" title="View on GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.27 5.67.42.36.79 1.06.79 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm dl-link" href="https://github.com/Dhivyan738/anideck-wallpapers/releases/download/app-v1.0/AniDeck-Windows.zip">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download Free</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="logo-wrap"><img src="icon.png" alt="AniDeck" /></div>
-      <span class="pill">Windows 10 / 11 &bull; Free &bull; v1.2</span>
-      <h1>AniDeck</h1>
-      <p class="lead">A sleek standalone Windows live wallpaper studio with <strong>1,216 interactive 4K anime wallpapers</strong> — 10 liquid-glass themes, built-in desktop engine, zero extra software required.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/Dhivyan738/anideck-wallpapers/releases/download/app-v1.0/AniDeck-Windows.zip">⬇ Download for Windows (.zip)</a>
-        <a class="btn secondary" href="https://github.com/Dhivyan738/anideck-wallpapers">View on GitHub</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Windows 10 &amp; 11 &bull; Free &amp; Standalone &bull; No Lively Needed</span>
+          </div>
+          <h1>Bring Your Desktop<br /><span class="grad-text">to Life in 4K.</span></h1>
+          <p class="hero-lead">
+            <strong>AniDeck</strong> is a featherweight Windows live wallpaper studio packed with
+            <strong>1,216 interactive 4K anime wallpapers</strong>, real-time cursor FX, 10 liquid-glass themes,
+            and a zero-flicker desktop engine that pauses at <strong>0.1% CPU</strong> when you work or game.
+          </p>
+
+          <div class="cta-group">
+            <a class="btn btn-primary btn-lg dl-link" href="https://github.com/Dhivyan738/anideck-wallpapers/releases/download/app-v1.0/AniDeck-Windows.zip">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download AniDeck v1.2</span>
+              <span class="btn-chip" id="heroZipSize">2.35 MB</span>
+            </a>
+            <button type="button" class="btn btn-glass btn-lg" id="btnWatchTrailer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Watch 28s Trailer</span>
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+              100% Free &amp; Open Release
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+              Win 11 24H2 / 26H2+ Ready
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+              On-Demand Downloads
+            </span>
+          </div>
+        </div>
+
+        <!-- Embedded Launch Trailer Showcase -->
+        <div class="hero-media" id="trailer">
+          <div class="video-frame">
+            <div class="win-bar">
+              <span class="dot d-red"></span>
+              <span class="dot d-amber"></span>
+              <span class="dot d-green"></span>
+              <span class="win-title">AniDeck v1.2 — Official Launch Trailer (28s)</span>
+              <span class="live-pill">4K STUDIO</span>
+            </div>
+            <div class="video-wrap">
+              <video
+                id="promoVideo"
+                src="promo.mp4"
+                poster="promo-poster.webp"
+                playsinline
+                loop
+                muted
+                preload="metadata"
+                controls
+              ></video>
+              <button type="button" class="video-overlay" id="videoOverlay" aria-label="Play AniDeck Launch Trailer with sound">
+                <span class="play-ring">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+                </span>
+                <span class="play-label">Play Launch Trailer with Sound (28s)</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <span class="meta">Only 2.35 MB download &bull; Wallpapers download on demand &bull; No Lively Wallpaper needed</span>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>🎨 1,216 4K Live Wallpapers</h3>
-        <p>Grouped into 1,019 audited artworks with 3840&times;2160 badges, per-wallpaper control hints, FX Model Picker, smart short-name search (<code>jjk</code>, <code>aot</code>, <code>op</code>, <code>tensura</code>, <code>sakamoto</code>, <code>wistoria</code>&hellip;), and a Library right-click menu.</p>
-      </div>
-      <div class="card">
-        <h3>⚡ Ultra-Efficient &amp; Icon-Safe</h3>
-        <p>Runs natively behind desktop icons on Win 10/11 (incl. 24H2/26H2+) with desktop icon click protection, <code>20 FPS Ultra</code> &amp; <code>30 FPS Eco</code> caps, 1&times; DPR scaling, and Focus/Grid/Battery Saver/RDP pause rules.</p>
-      </div>
-      <div class="card">
-        <h3>🌙 10 Liquid-Glass Themes</h3>
-        <p>Includes 10 curated anime &amp; ambient themes with harmonized accent palettes, artwork-only Color Boost presets &amp; sliders, Start with Windows in Settings &amp; Tray, and tray UI unload for near-0% idle CPU.</p>
+    <!-- Key Metrics Bar -->
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="statTotal">1,216</div>
+          <div class="stat-lbl">Interactive 4K Wallpapers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">1,019</div>
+          <div class="stat-lbl">Curated Unique Artworks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">10</div>
+          <div class="stat-lbl">Liquid-Glass App Themes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statZip">2.35 MB</div>
+          <div class="stat-lbl">Standalone Windows ZIP</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0.1%</div>
+          <div class="stat-lbl">CPU When Auto-Paused</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">Free</div>
+          <div class="stat-lbl">Zero Ads · Zero Paywalls</div>
+        </div>
       </div>
     </section>
 
-    <section class="install">
-      <h2>How to Install</h2>
-      <ol>
-        <li>Click <strong>Download for Windows (.zip)</strong> above (<code>AniDeck-Windows.zip</code>).</li>
-        <li><strong>Extract the entire <code>AniDeck</code> folder first</strong> (Right-click &rarr; Extract All&hellip;). Do not double-click inside the ZIP window.</li>
-        <li>Double-click <strong>AniDeck.exe</strong> inside the extracted folder, browse <strong>Discover</strong>, and click <strong>Download &rarr; Set as Live Wallpaper</strong>.</li>
-      </ol>
-      <div class="note">
-        <strong>First launch tip:</strong> Because AniDeck is a new independent free app without a paid code-signing certificate yet, Windows SmartScreen may show <em>&ldquo;Windows protected your PC&rdquo;</em> — click <strong>More info → Run anyway</strong>.
+    <!-- Interactive App Tour + Live Theme Preview -->
+    <section class="section" id="tour">
+      <div class="container">
+        <div class="section-head">
+          <span class="sec-tag">INSIDE THE STUDIO</span>
+          <h2>Crafted Like a Native Flagship App</h2>
+          <p>Click through real AniDeck v1.2 screens below—or test the live liquid-glass themes right on this page.</p>
+        </div>
+
+        <div class="tour-shell">
+          <div class="tour-tabs" role="tablist">
+            <button type="button" class="tour-tab active" data-shot="shot-discover.webp" data-caption="Browse 1,216 interactive 4K live wallpapers grouped by unique artwork with instant FX model pickers and corner resolution badges.">
+              <span class="tab-num">01</span>
+              <span class="tab-text"><strong>Discover Studio</strong><small>1,216 curated 4K designs</small></span>
+            </button>
+            <button type="button" class="tour-tab" data-shot="shot-search.webp" data-caption="Type short anime acronyms like jjk, solo, aot, op, ds, tensura, or wistoria and see instant filtered matches.">
+              <span class="tab-num">02</span>
+              <span class="tab-text"><strong>Smart Search</strong><small>Instant acronym matching</small></span>
+            </button>
+            <button type="button" class="tour-tab" data-shot="shot-themes.webp" data-caption="Switch between 10 curated liquid-glass themes—including Dynamic Sync that mirrors your active live wallpaper's palette.">
+              <span class="tab-num">03</span>
+              <span class="tab-text"><strong>10 Glass Themes</strong><small>Harmonized UI palettes</small></span>
+            </button>
+            <button type="button" class="tour-tab" data-shot="shot-preview.webp" data-caption="Test interactive mouse/click FX, adjust VFX intensity, parallax, and color boost live before applying to any display in 1 click.">
+              <span class="tab-num">04</span>
+              <span class="tab-text"><strong>Live Preview &amp; Apply</strong><small>Multi-monitor 1-click engine</small></span>
+            </button>
+          </div>
+
+          <div class="tour-stage">
+            <div class="tour-img-wrap">
+              <img id="tourImg" src="shot-discover.webp" alt="AniDeck Discover Studio interface" loading="lazy" />
+            </div>
+            <p class="tour-caption" id="tourCaption">
+              Browse 1,216 interactive 4K live wallpapers grouped by unique artwork with instant FX model pickers and corner resolution badges.
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Interactive Website Theme Switcher -->
+        <div class="theme-bar">
+          <div class="theme-bar-label">
+            <strong>Try AniDeck's Live Themes:</strong>
+            <span>Click to restyle this page in real time</span>
+          </div>
+          <div class="theme-pills" id="themePills">
+            <button type="button" class="theme-pill active" data-site-theme="anime-night">
+              <span class="sw sw-night"></span>Anime Night
+            </button>
+            <button type="button" class="theme-pill" data-site-theme="crimson-pulse">
+              <span class="sw sw-crimson"></span>Dynamic Crimson
+            </button>
+            <button type="button" class="theme-pill" data-site-theme="sakura-path">
+              <span class="sw sw-sakura"></span>Sakura Path
+            </button>
+            <button type="button" class="theme-pill" data-site-theme="emerald-shrine">
+              <span class="sw sw-emerald"></span>Emerald Shrine
+            </button>
+            <button type="button" class="theme-pill" data-site-theme="pure-obsidian">
+              <span class="sw sw-obsidian"></span>Pure Obsidian
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <footer>
-      Built for anime fans &bull; <a href="https://github.com/Dhivyan738/anideck-wallpapers">GitHub Repository</a>
-    </footer>
+    <!-- Live Searchable 4K Wallpaper Showcase -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <span class="sec-tag">LIVE CLOUD CATALOG</span>
+          <h2>1,216 Interactive 4K Anime Wallpapers</h2>
+          <p>Try AniDeck's smart short-name search right here—type <code>jjk</code>, <code>solo</code>, <code>aot</code>, <code>dbz</code>, <code>op</code>, <code>wistoria</code>, or <code>tensura</code>.</p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="catalogSearch" placeholder="Search anime or short name (e.g. jjk, solo, berserk, aot, wistoria)..." autocomplete="off" />
+          </div>
+          <div class="filter-chips" id="catalogFilters">
+            <button type="button" class="chip active" data-cat="all">Featured (24)</button>
+            <button type="button" class="chip" data-cat="Jujutsu Kaisen">Jujutsu Kaisen</button>
+            <button type="button" class="chip" data-cat="Berserk">Berserk</button>
+            <button type="button" class="chip" data-cat="Solo Leveling">Solo Leveling</button>
+            <button type="button" class="chip" data-cat="Attack on Titan">Attack on Titan</button>
+            <button type="button" class="chip" data-cat="new">New Series</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="catalog-empty" id="catalogEmpty" hidden>
+          No matching featured previews—download AniDeck to search all <strong>1,216</strong> wallpapers live!
+        </div>
+
+        <!-- Series Marquee -->
+        <div class="series-strip">
+          <div class="series-label">Also inside the full 1,216-wallpaper cloud catalog:</div>
+          <div class="series-tags" id="seriesTags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="sec-tag">ENGINEERED FOR WINDOWS</span>
+          <h2>Zero Bloat. Zero Flicker. Maximum Style.</h2>
+          <p>Built from the ground up for smooth performance on gaming rigs and everyday laptops alike.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-ico ico-cyan">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Built-In Native Desktop Engine</h3>
+            <p>Embeds Microsoft Edge WebView2 cleanly behind Windows 10 &amp; 11 desktop icons—including Windows 11 24H2 &amp; 26H2+ raised desktops. <strong>No Lively Wallpaper or Wallpaper Engine required.</strong></p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-ico ico-purple">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Zero-Flicker Auto-Pause (0.1% CPU)</h3>
+            <p>Freezes animations, shaders, and media in place when apps cover &ge;95% of your screen or games go fullscreen—keeping your wallpaper visibly painted with zero flash on minimize or close.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-ico ico-emerald">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Smart Desktop Icon Protection</h3>
+            <p>Uses Windows Accessibility hit-testing (<code>oleacc.dll</code>) so clicking or double-clicking desktop app shortcuts and folders never triggers accidental wallpaper scene switches.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-ico ico-pink">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>20 / 30 FPS Eco &amp; Color Boost</h3>
+            <p>Switch between <strong>20 FPS Ultra</strong>, <strong>30 FPS Eco</strong> (default), and <strong>60 / Native</strong> with 1&times; DPR scaling, plus live Saturation, Contrast &amp; Brightness presets for vibrant artwork.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-ico ico-amber">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>Interactive FX &amp; Model Picker</h3>
+            <p>Choose from <em>3D Depth Parallax</em>, <em>Glass Shatter</em>, <em>Katana Slash</em>, <em>Vortex FX</em>, <em>Ember Burn</em>, <em>Ink Brush</em>, and more—with per-wallpaper control hints and customizable sliders.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-ico ico-blue">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>Tiny 2.35 MB On-Demand Studio</h3>
+            <p>Downloads in 2 seconds. Wallpapers stream on demand (up to 4 concurrent atomic downloads), auto-recover after sleep/GPU resets, and unload gallery UI when minimized to the system tray.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Quick Install -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <span class="sec-tag">GET STARTED IN 30 SECONDS</span>
+          <h2>Simple 3-Step Windows Install</h2>
+          <p>No installer wizard, no admin privileges, no bundled adware—just extract and run.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Download the ZIP</h3>
+            <p>Grab <code id="installZipName">AniDeck-Windows.zip</code> (<span id="installZipSize">2.35 MB</span>) directly from our official GitHub Release.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Extract the Whole Folder</h3>
+            <p>Right-click the ZIP &rarr; <strong>Extract All&hellip;</strong> &rarr; <strong>Extract</strong>. Do not run <code>AniDeck.exe</code> from inside the compressed ZIP preview.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Launch &amp; Apply</h3>
+            <p>Double-click <strong>AniDeck.exe</strong> inside the extracted folder (auto-adds Start Menu &amp; Desktop shortcuts), pick any 4K wallpaper, and click <strong>Set as Live Wallpaper</strong>.</p>
+          </div>
+        </div>
+
+        <div class="smartscreen-box">
+          <div class="ss-ico">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <strong>First-launch Windows SmartScreen tip:</strong>
+            Because AniDeck is a free independent app without a paid EV code-signing certificate yet, Windows Defender SmartScreen may show <em>&ldquo;Windows protected your PC&rdquo;</em> on first launch—click <strong>More info &rarr; Run anyway</strong>.
+          </div>
+        </div>
+
+        <div class="req-bar">
+          <span><strong>Requirements:</strong> Windows 10 or Windows 11 (64-bit) &bull; Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 &amp; updated Windows 10)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="sec-tag">QUESTIONS &amp; ANSWERS</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is AniDeck completely free? Are there subscriptions or watermarks?</summary>
+            <p>Yes—AniDeck and all 1,216 interactive 4K wallpapers are 100% free with zero watermarks, zero ads, and no account required.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need Lively Wallpaper or Wallpaper Engine installed?</summary>
+            <p>No! AniDeck includes its own native Windows desktop wallpaper engine powered by Microsoft Edge WebView2. It embeds directly behind your desktop icons on both Windows 10 and Windows 11 (including 24H2 / 26H2+).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will it slow down my laptop or games?</summary>
+            <p>No. AniDeck defaults to <strong>30 FPS Eco</strong> (with a <strong>20 FPS Ultra</strong> mode for older laptops), caps rendering at 1&times; DPR in Eco modes, unloads the gallery UI when minimized to the system tray, and automatically freezes animations at <strong>~0.1% CPU</strong> whenever a fullscreen game or app covers your screen.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will clicking my desktop app icons trigger wallpaper effects?</summary>
+            <p>No—AniDeck v1.2 includes smart desktop icon click protection using Windows Accessibility hit-testing, so clicking or double-clicking apps and folders launches them cleanly while clicks on empty desktop space still trigger interactive FX.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I update from an older version of AniDeck?</summary>
+            <p>Download and extract the fresh <code>AniDeck-Windows.zip</code> over your existing AniDeck folder (your downloaded wallpapers and settings are stored safely in <code>%LOCALAPPDATA%\WallDeck</code> and won't be lost), then click <strong>Refresh</strong> in Discover to load all 1,216 wallpapers.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Download CTA Banner -->
+    <section class="section final-cta">
+      <div class="container">
+        <div class="cta-panel">
+          <img src="icon.png" alt="AniDeck" class="cta-logo" />
+          <h2>Ready to Upgrade Your Desktop?</h2>
+          <p>Download <strong>AniDeck v1.2</strong> now and unlock 1,216 interactive 4K anime wallpapers in seconds.</p>
+          <div class="cta-group center">
+            <a class="btn btn-primary btn-lg dl-link" href="https://github.com/Dhivyan738/anideck-wallpapers/releases/download/app-v1.0/AniDeck-Windows.zip">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download AniDeck v1.2 (.zip)</span>
+            </a>
+            <a class="btn btn-glass btn-lg" href="https://github.com/Dhivyan738/anideck-wallpapers/releases/tag/app-v1.0" target="_blank" rel="noopener">
+              <span>Release Notes</span>
+            </a>
+            <a class="btn btn-glass btn-lg" href="https://github.com/Dhivyan738/anideck-wallpapers" target="_blank" rel="noopener">
+              <span>GitHub Repository</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Quick Wallpaper Preview Modal -->
+  <div class="modal-backdrop" id="wpModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close preview">&times;</button>
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="" />
+        <span class="badge-res" id="modalRes">3840&times;2160</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span class="pill-fx" id="modalModel"></span>
+          <span class="modal-cat" id="modalCat"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-desc">Interactive 4K HTML live wallpaper with real-time cursor FX, color boost, and zero-flicker auto-pause inside AniDeck.</p>
+        <div class="modal-actions">
+          <a class="btn btn-primary dl-link" href="https://github.com/Dhivyan738/anideck-wallpapers/releases/download/app-v1.0/AniDeck-Windows.zip">
+            Download AniDeck to Apply
+          </a>
+          <button type="button" class="btn btn-glass" id="modalCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="icon.png" alt="AniDeck" width="28" height="28" />
+        <span><strong>AniDeck v1.2</strong> &mdash; Free Standalone Windows Live Anime Wallpaper Studio</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Dhivyan738/anideck-wallpapers" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Dhivyan738/anideck-wallpapers/releases/tag/app-v1.0" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/Dhivyan738/anideck-wallpapers/releases/download/catalog/catalog.json" target="_blank" rel="noopener">Live Catalog JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
